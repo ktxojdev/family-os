@@ -1,0 +1,265 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ========================================================================
+     MATERIAL DESIGN 3 (m3.material.io) TONAL SURFACE & DYNAMIC SEED TOKENS
+     ======================================================================== */
+  :root {
+    --background: 34 22% 93%;
+    --foreground: 222 22% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 22% 11%;
+    --muted: 33 16% 87%;
+    --muted-foreground: 220 12% 36%;
+    --accent: 214 48% 89%;
+    --accent-foreground: 215 68% 18%;
+    --primary: 214 82% 46%;
+    --primary-foreground: 0 0% 100%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 32 14% 81%;
+    --input: 32 14% 81%;
+    --ring: 214 82% 46%;
+
+    --m3-surface-low: 34 20% 90%;
+    --m3-surface-container: 33 18% 86%;
+    --m3-surface-high: 32 15% 82%;
+    --m3-secondary-container: 213 80% 87%;
+    --m3-on-secondary-container: 215 74% 16%;
+  }
+
+  .dark {
+    --background: 225 14% 7%;
+    --foreground: 220 18% 95%;
+    --card: 224 13% 11%;
+    --card-foreground: 220 18% 95%;
+    --muted: 224 11% 16%;
+    --muted-foreground: 220 10% 62%;
+    --accent: 215 32% 22%;
+    --accent-foreground: 213 90% 88%;
+    --primary: 212 92% 72%;
+    --primary-foreground: 218 65% 13%;
+    --destructive: 0 72% 62%;
+    --destructive-foreground: 0 0% 10%;
+    --border: 224 10% 19%;
+    --input: 224 10% 19%;
+    --ring: 212 92% 72%;
+
+    --m3-surface-low: 225 14% 9.5%;
+    --m3-surface-container: 224 13% 12.5%;
+    --m3-surface-high: 224 12% 16%;
+    --m3-secondary-container: 215 38% 24%;
+    --m3-on-secondary-container: 213 92% 88%;
+  }
+
+  /* Dynamic Seed: Sage Teal */
+  [data-seed='sage'] {
+    --primary: 162 66% 36%;
+    --ring: 162 66% 36%;
+    --m3-secondary-container: 160 48% 87%;
+    --m3-on-secondary-container: 164 70% 16%;
+  }
+  .dark[data-seed='sage'] {
+    --primary: 160 66% 64%;
+    --primary-foreground: 164 65% 11%;
+    --ring: 160 66% 64%;
+    --m3-secondary-container: 164 34% 22%;
+    --m3-on-secondary-container: 160 72% 86%;
+  }
+
+  /* Dynamic Seed: Deep Violet */
+  [data-seed='violet'] {
+    --primary: 262 72% 52%;
+    --ring: 262 72% 52%;
+    --m3-secondary-container: 262 72% 90%;
+    --m3-on-secondary-container: 262 65% 20%;
+  }
+  .dark[data-seed='violet'] {
+    --primary: 262 86% 76%;
+    --primary-foreground: 262 55% 14%;
+    --ring: 262 86% 76%;
+    --m3-secondary-container: 262 34% 25%;
+    --m3-on-secondary-container: 262 88% 90%;
+  }
+
+  /* Dynamic Seed: Warm Terracotta */
+  [data-seed='terracotta'] {
+    --primary: 16 74% 48%;
+    --ring: 16 74% 48%;
+    --m3-secondary-container: 20 82% 89%;
+    --m3-on-secondary-container: 16 68% 18%;
+  }
+  .dark[data-seed='terracotta'] {
+    --primary: 20 88% 72%;
+    --primary-foreground: 16 65% 13%;
+    --ring: 20 88% 72%;
+    --m3-secondary-container: 18 36% 24%;
+    --m3-on-secondary-container: 22 90% 88%;
+  }
+
+  * {
+    @apply border-border;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body,
+  #root,
+  button,
+  input,
+  textarea,
+  select,
+  p,
+  span,
+  div,
+  .font-secondary {
+    font-family: 'Google Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    touch-action: manipulation;
+  }
+}
+
+.material-symbols-rounded {
+  font-family: 'Material Symbols Rounded' !important;
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'liga';
+  transition: font-variation-settings 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* M3 Surface Helpers */
+.m3-surface-low {
+  background-color: hsl(var(--m3-surface-low));
+}
+.m3-surface-container {
+  background-color: hsl(var(--m3-surface-container));
+}
+.m3-surface-high {
+  background-color: hsl(var(--m3-surface-high));
+}
+.m3-pill-active {
+  background-color: hsl(var(--m3-secondary-container));
+  color: hsl(var(--m3-on-secondary-container));
+}
+
+/* ReactBits-inspired Aurora & Entrance Motion */
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(-8%, -6%, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.12) rotate(6deg);
+  }
+  100% {
+    transform: translate3d(-4%, 8%, 0) scale(1.04) rotate(-4deg);
+  }
+}
+
+.animate-aurora {
+  animation: aurora-drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes blur-in-up {
+  0% {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+.animate-blur-in {
+  animation: blur-in-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes kenburns {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate(-1.2%, -0.8%);
+  }
+}
+
+.animate-kenburns {
+  animation: kenburns 16s ease-in-out infinite alternate;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.4);
+    opacity: 0;
+  }
+}
+
+.animate-confetti {
+  animation: confetti-fall 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-view-enter {
+  animation: view-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 9999px;
+}

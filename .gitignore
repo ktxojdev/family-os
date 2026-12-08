@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-os/
+logs/
+vmware-vm/
+data/
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+.DS_Store

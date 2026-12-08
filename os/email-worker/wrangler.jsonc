@@ -1,0 +1,8 @@
+{
+  "name": "familyos-mailbox-worker",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    "FAMILYOS_WEBHOOK_URL": "https://your-familyos-tunnel-or-domain.com/api/magic-import/webhook"
+  }
+}

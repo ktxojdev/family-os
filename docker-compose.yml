@@ -1,0 +1,14 @@
+services:
+  family-os:
+    build: .
+    container_name: family-os
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - PUBLIC_UI_PORT=3000
+      - FAMILY_OS_DATA_DIR=/app/data

@@ -1,0 +1,24 @@
+{
+  "name": "family-os",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-hosted, zero-subscription Family Command Center & Kiosk Appliance OS",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n SERVER,WEB -c cyan,magenta \"npm run dev -w @family-os/server\" \"npm run dev -w @family-os/web\"",
+    "build": "npm run build -w @family-os/shared && npm run build -w @family-os/web && npm run build -w @family-os/server",
+    "start": "npm run start -w @family-os/server",
+    "typecheck": "npm run typecheck -w @family-os/shared && npm run typecheck -w @family-os/server && npm run typecheck -w @family-os/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
